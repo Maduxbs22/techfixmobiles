@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechFix Mobile — iPhone & iPad Repair</title>
+<meta name="description" content="TechFix Mobile repairs iPhone and iPad devices — screens, batteries, charging ports, cameras, and back glass. Free diagnostics, honest pricing, 30-day warranty. In-person or mail-in.">
+<link rel="canonical" href="https://www.techfixmobile.com/">
+<meta property="og:title" content="TechFix Mobile — iPhone & iPad Repair">
+<meta property="og:description" content="Screens, batteries, charging ports, cameras, and back glass — fixed fast. Free diagnostics, honest pricing, 30-day warranty.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.techfixmobile.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF1EF;
+    --paper-dim:#E4E8E5;
+    --ink:#16233F;
+    --ink-soft:#3C4A66;
+    --line:#B9C4D4;
+    --line-soft:#D3DAE2;
+    --amber:#E8A33D;
+    --orange:#D65A31;
+    --navy-deep:#101A32;
+    --white:#FCFCFB;
+
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- background grid ---------- */
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:40px 40px;
+    background-position:-1px -1px;
+  }
+
+  /* ---------- eyebrow / mono labels ---------- */
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tag::before{
+    content:'';
+    width:6px; height:6px;
+    background:var(--orange);
+    display:inline-block;
+    border-radius:1px;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,241,239,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:20px;
+    display:flex; align-items:center; gap:10px;
+    letter-spacing:-0.01em;
+  }
+  .logo-mark{
+    width:30px; height:30px;
+    border:2px solid var(--ink);
+    border-radius:6px;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::before{
+    content:'';
+    position:absolute;
+    top:6px; left:50%;
+    width:8px; height:8px;
+    transform:translateX(-50%);
+    border:1.5px solid var(--ink);
+    border-radius:1px;
+  }
+  .logo-mark::after{
+    content:'';
+    position:absolute;
+    bottom:5px; left:50%;
+    width:12px; height:2px;
+    transform:translateX(-50%);
+    background:var(--ink);
+  }
+  nav ul{display:flex; gap:36px;}
+  nav a{
+    font-size:14px; font-weight:500;
+    color:var(--ink-soft);
+    transition:color 0.15s ease;
+  }
+  nav a:hover{color:var(--ink);}
+  .nav-cta{
+    display:flex; align-items:center; gap:16px;
+  }
+  .btn{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    border-radius:7px;
+    border:1.5px solid var(--ink);
+    cursor:pointer;
+    transition:all 0.15s ease;
+    display:inline-block;
+  }
+  .btn-solid{
+    background:var(--ink);
+    color:var(--white);
+  }
+  .btn-solid:hover{background:var(--orange); border-color:var(--orange);}
+  .btn-outline{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-outline:hover{background:var(--ink); color:var(--white);}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer;}
+  .menu-toggle span{
+    display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:80px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(38px, 4.6vw, 60px);
+    font-weight:700;
+    line-height:1.04;
+    letter-spacing:-0.02em;
+    margin:18px 0 20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--orange);
+  }
+  .hero p.lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:440px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;}
+  .hero-meta{
+    display:flex; gap:28px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+  }
+  .hero-meta strong{color:var(--ink); font-weight:600;}
+
+  /* schematic diagram */
+  .diagram-frame{
+    position:relative;
+    background:var(--white);
+    border:1.5px solid var(--ink);
+    border-radius:12px;
+    padding:28px;
+    box-shadow:6px 6px 0 var(--line);
+  }
+  .diagram-frame .corner-label{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .corner-label.tl{top:12px; left:16px;}
+  .corner-label.tr{top:12px; right:16px;}
+  .corner-label.br{bottom:12px; right:16px;}
+  .diagram-frame svg{width:100%; height:auto; display:block;}
+
+  /* ---------- trust bar ---------- */
+  .trust{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+  }
+  .trust-inner{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);
+  }
+  .trust-inner span{display:flex; align-items:center; gap:8px;}
+  .trust-inner span::before{content:'▸'; color:var(--orange);}
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    max-width:620px;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(28px, 3vw, 38px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    margin-top:12px;
+    font-size:15.5px;
+  }
+
+  /* ---------- services grid ---------- */
+  .svc-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--ink);
+    border:1px solid var(--ink);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .svc-card{
+    background:var(--white);
+    padding:30px 24px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:background 0.15s ease;
+  }
+  .svc-card:hover{background:var(--paper-dim);}
+  .svc-num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--orange);
+    font-weight:600;
+  }
+  .svc-icon{width:34px; height:34px;}
+  .svc-card h3{
+    font-family:var(--display);
+    font-size:18px;
+    font-weight:600;
+  }
+  .svc-card p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    flex-grow:1;
+  }
+  .svc-time{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    border-top:1px dashed var(--line);
+    padding-top:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+
+  /* ---------- pricing ---------- */
+  .price-tabs{
+    display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap;
+  }
+  .price-tab{
+    font-family:var(--mono);
+    font-size:12.5px;
+    padding:9px 18px;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    cursor:pointer;
+    background:var(--white);
+    color:var(--ink-soft);
+    transition:all 0.15s ease;
+  }
+  .price-tab.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--white);
+  }
+  .price-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--white);
+    border:1px solid var(--ink);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .price-table thead th{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    text-align:left;
+    background:var(--ink);
+    color:var(--white);
+    padding:14px 20px;
+    font-weight:500;
+  }
+  .price-table tbody td{
+    padding:15px 20px;
+    border-top:1px solid var(--line-soft);
+    font-size:14.5px;
+  }
+  .price-table tbody tr:hover{background:var(--paper-dim);}
+  .price-table td.price{
+    font-family:var(--mono);
+    font-weight:600;
+    color:var(--orange);
+    text-align:right;
+  }
+  .price-note{
+    margin-top:18px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-family:var(--mono);
+  }
+  .device-panel{display:none;}
+  .device-panel.active{display:block;}
+
+  /* ---------- how it works ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:32px;
+  }
+  .step{position:relative; padding-left:0;}
+  .step-num{
+    font-family:var(--display);
+    font-size:44px;
+    font-weight:700;
+    color:var(--line);
+    line-height:1;
+    margin-bottom:16px;
+  }
+  .step h3{
+    font-family:var(--display);
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .step p{font-size:14px; color:var(--ink-soft);}
+  .step-connector{
+    display:none;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:var(--navy-deep);
+    color:var(--white);
+    border-radius:16px;
+    padding:56px 48px;
+    display:flex; align-items:center; justify-content:space-between; gap:32px;
+    flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-band::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle, rgba(232,163,61,0.12) 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+    opacity:0.5;
+  }
+  .cta-band-text{position:relative; z-index:1;}
+  .cta-band h2{
+    font-family:var(--display);
+    font-size:clamp(24px,3vw,32px);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .cta-band p{color:#B9C4D9; font-size:14.5px;}
+  .cta-band-actions{position:relative; z-index:1; display:flex; gap:14px; flex-wrap:wrap;}
+  .cta-band .btn-solid{background:var(--amber); border-color:var(--amber); color:var(--navy-deep);}
+  .cta-band .btn-solid:hover{background:var(--orange); border-color:var(--orange); color:var(--white);}
+  .cta-band .btn-outline{border-color:#4A5A7A; color:var(--white);}
+  .cta-band .btn-outline:hover{background:var(--white); color:var(--navy-deep);}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:56px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1fr;
+    gap:32px;
+    margin-bottom:40px;
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{
+    font-size:13.5px; color:var(--ink-soft); max-width:260px;
+  }
+  .footer-col h4{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .footer-col ul li{margin-bottom:10px; font-size:14px;}
+  .footer-col a:hover{color:var(--orange);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+    border-top:1px dashed var(--line);
+    padding-top:24px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr; gap:36px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:680px){
+    nav ul, .nav-cta .btn-outline{display:none;}
+    .menu-toggle{display:block;}
+    .svc-grid{grid-template-columns:1fr;}
+    .trust-inner{flex-direction:column;}
+    .cta-band{flex-direction:column; align-items:flex-start;}
+    .footer-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--orange);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark"></span>TechFix Mobile</a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Email now</a>
+      <a href="#contact" class="btn btn-solid">Book a repair</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero grid-bg" style="padding-top:64px;">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="tag">Local repair · same-day turnaround</span>
+        <h1>We fix what<br>you <em>dropped.</em></h1>
+        <p class="lede">Cracked screens, dead batteries, broken ports — TechFix Mobile repairs iPhone and iPad devices. In-person if you're nearby, or mail it in if you're not. Free diagnostics, honest pricing, 30-day warranty.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-solid">Get a free quote</a>
+          <a href="#pricing" class="btn btn-outline">See pricing</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>iPhone</strong> · iPad</span>
+          <span><strong>Free</strong> diagnostics</span>
+          <span><strong>30-day</strong> warranty</span>
+        </div>
+      </div>
+
+      <div class="diagram-frame">
+        <span class="corner-label tl">FIG. 01</span>
+        <span class="corner-label tr">EXPLODED VIEW</span>
+        <svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dot" markerWidth="6" markerHeight="6" refX="3" refY="3">
+              <circle cx="3" cy="3" r="2.5" fill="#D65A31"/>
+            </marker>
+          </defs>
+          <!-- phone body -->
+          <rect x="150" y="70" width="120" height="240" rx="16" fill="none" stroke="#16233F" stroke-width="2"/>
+          <!-- screen (lifted) -->
+          <rect x="150" y="30" width="120" height="26" rx="4" fill="#FCFCFB" stroke="#16233F" stroke-width="1.5"/>
+          <!-- battery (lifted, inside outline) -->
+          <rect x="168" y="150" width="84" height="70" rx="4" fill="#FCFCFB" stroke="#16233F" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <!-- camera module -->
+          <circle cx="230" cy="95" r="9" fill="none" stroke="#16233F" stroke-width="1.5"/>
+          <!-- charge port -->
+          <rect x="196" y="298" width="28" height="6" rx="2" fill="#16233F"/>
+
+          <!-- leader: screen -->
+          <line x1="150" y1="42" x2="60" y2="42" stroke="#B9C4D4" stroke-width="1.5" marker-end="url(#dot)"/>
+          <text x="20" y="38" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">SCREEN</text>
+          <text x="20" y="50" font-family="IBM Plex Mono" font-size="10" fill="#D65A31">ASSEMBLY</text>
+
+          <!-- leader: screen replacement -->
+          <line x1="270" y1="42" x2="360" y2="42" stroke="#B9C4D4" stroke-width="1.5" marker-end="url(#dot)"/>
+          <text x="365" y="38" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">SCREEN</text>
+          <text x="365" y="50" font-family="IBM Plex Mono" font-size="10" fill="#D65A31">REPLACEMENT</text>
+
+          <!-- leader: battery -->
+          <line x1="168" y1="185" x2="60" y2="185" stroke="#B9C4D4" stroke-width="1.5" marker-end="url(#dot)"/>
+          <text x="20" y="181" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">BATTERY</text>
+          <text x="20" y="193" font-family="IBM Plex Mono" font-size="10" fill="#D65A31">CELL</text>
+
+          <!-- leader: back glass -->
+          <line x1="150" y1="260" x2="60" y2="250" stroke="#B9C4D4" stroke-width="1.5" marker-end="url(#dot)"/>
+          <text x="20" y="246" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">BACK</text>
+          <text x="20" y="258" font-family="IBM Plex Mono" font-size="10" fill="#D65A31">GLASS</text>
+
+          <!-- leader: camera -->
+          <line x1="239" y1="95" x2="360" y2="95" stroke="#B9C4D4" stroke-width="1.5" marker-end="url(#dot)"/>
+          <text x="365" y="91" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">CAMERA</text>
+          <text x="365" y="103" font-family="IBM Plex Mono" font-size="10" fill="#D65A31">MODULE</text>
+
+          <!-- leader: port -->
+          <line x1="224" y1="301" x2="360" y2="330" stroke="#B9C4D4" stroke-width="1.5" marker-end="url(#dot)"/>
+          <text x="290" y="345" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">CHARGE PORT</text>
+
+          <!-- dimension line -->
+          <line x1="150" y1="330" x2="270" y2="330" stroke="#16233F" stroke-width="1"/>
+          <line x1="150" y1="325" x2="150" y2="335" stroke="#16233F" stroke-width="1"/>
+          <line x1="270" y1="325" x2="270" y2="335" stroke="#16233F" stroke-width="1"/>
+          <text x="185" y="350" font-family="IBM Plex Mono" font-size="10" fill="#3C4A66">ALL MODELS</text>
+
+          <text x="150" y="402" font-family="IBM Plex Mono" font-size="10.5" letter-spacing="1" fill="#16233F" font-weight="600">WARRANTY COVERAGE</text>
+          <text x="150" y="430" font-family="IBM Plex Mono" font-size="20" letter-spacing="1" fill="#D65A31" font-weight="600">30 DAYS</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="wrap trust-inner">
+      <span>Free diagnostics on every device</span>
+      <span>Quality-tested replacement parts</span>
+      <span>30-day repair warranty</span>
+      <span>In-person or mail-in, your choice</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">What we repair</span>
+        <h2>One shop, every common break.</h2>
+        <p>From a spiderwebbed screen to a battery that won't hold a charge — if it's the usual way a phone gets wrecked, we've fixed it.</p>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <span class="svc-num">SVC-01</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" fill="none" stroke="#16233F" stroke-width="1.5"><rect x="8" y="4" width="18" height="26" rx="3"/><line x1="6" y1="12" x2="28" y2="20"/><line x1="28" y1="12" x2="6" y2="20"/></svg>
+          <h3>Screen Replacement</h3>
+          <p>Cracked glass, dead pixels, unresponsive touch — full assembly swap with tested display parts.</p>
+        </div>
+        <div class="svc-card">
+          <span class="svc-num">SVC-02</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" fill="none" stroke="#16233F" stroke-width="1.5"><rect x="6" y="10" width="20" height="14" rx="2"/><rect x="26" y="14" width="3" height="6"/><line x1="11" y1="17" x2="21" y2="17" stroke-width="2"/></svg>
+          <h3>Battery Replacement</h3>
+          <p>Fast drain, random shutdowns, or a swollen back — new battery, calibrated and installed.</p>
+        </div>
+        <div class="svc-card">
+          <span class="svc-num">SVC-03</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" fill="none" stroke="#16233F" stroke-width="1.5"><rect x="10" y="6" width="14" height="22" rx="3"/><rect x="14" y="24" width="6" height="3"/></svg>
+          <h3>Charging Port Repair</h3>
+          <p>Loose connection, won't charge, lint-packed port — cleaned or replaced so it charges reliably again.</p>
+        </div>
+        <div class="svc-card">
+          <span class="svc-num">SVC-04</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" fill="none" stroke="#16233F" stroke-width="1.5"><rect x="6" y="6" width="22" height="22" rx="3"/><circle cx="17" cy="17" r="5"/></svg>
+          <h3>Camera &amp; Back Glass</h3>
+          <p>Blurry photos, shattered rear glass, or a broken lens ring — restored to like-new.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="grid-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Pricing</span>
+        <h2>Straightforward, by device.</h2>
+        <p>Exact price depends on your model and the part quality you choose. These are typical starting prices — email us your model for an exact quote.</p>
+      </div>
+
+      <div class="price-tabs" role="tablist">
+        <button class="price-tab active" data-target="panel-iphone">iPhone</button>
+        <button class="price-tab" data-target="panel-ipad">iPad</button>
+      </div>
+
+      <div id="panel-iphone" class="device-panel active">
+        <table class="price-table">
+          <thead><tr><th>Model range</th><th>Service</th><th style="text-align:right;">Starting at</th></tr></thead>
+          <tbody>
+            <tr><td>iPhone 8 – iPhone X</td><td>Screen replacement</td><td class="price">$79</td></tr>
+            <tr><td>iPhone 11 – iPhone 16</td><td>Screen replacement</td><td class="price">$99</td></tr>
+            <tr><td>All models</td><td>Battery replacement</td><td class="price">$50</td></tr>
+            <tr><td>All models</td><td>Charging port repair</td><td class="price">Depends on model</td></tr>
+            <tr><td>All models</td><td>Back glass replacement</td><td class="price">$35</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="panel-ipad" class="device-panel">
+        <table class="price-table">
+          <thead><tr><th>Model range</th><th>Service</th><th style="text-align:right;">Starting at</th></tr></thead>
+          <tbody>
+            <tr><td>All iPad models</td><td>Screen replacement</td><td class="price">$65</td></tr>
+            <tr><td>All iPad models</td><td>Battery replacement</td><td class="price">$50</td></tr>
+            <tr><td>All iPad models</td><td>Charging port repair</td><td class="price">Depends on model</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="price-note">* Prices are typical starting points and vary by exact model and part grade. Diagnostics are always free.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Process</span>
+        <h2>Three steps, most repairs same-day.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Message us</h3>
+          <p>Email a photo of the damage and your device model. We'll reply with a price estimate, usually within minutes.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>In-person or by mail</h3>
+          <p>Live nearby? Drop your device off in person. Further away? Send your mailing address and ship it in — either way, we confirm the issue before any work starts, no surprise charges.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Fixed &amp; tested</h3>
+          <p>Every job is tested and backed by a 30-day warranty. We'll email you when it's ready — come pick it up, or send your address and we'll mail it back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cta-band-text">
+          <h2>Cracked, dead, or acting up?</h2>
+          <p>Send a photo and your model — get a real price back today.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a href="mailto:mannixmadux@gmail.com" class="btn btn-solid">Email a photo</a>
+          <a href="mailto:mannixmadux@gmail.com" class="btn btn-outline">Email now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark"></span>TechFix Mobile</a>
+        <p>Independent iPhone and iPad repair. Screens, batteries, ports, cameras — in-person if you're nearby, or mail-in if you're not. Backed by a 30-day warranty.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:mannixmadux@gmail.com">mannixmadux@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#services">Screens</a></li>
+          <li><a href="#services">Batteries</a></li>
+          <li><a href="#services">Charging ports</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon–Fri: 9am – 5pm</li>
+          <li>Sat: 12pm – 7pm</li>
+          <li>Sun: Closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TECHFIX MOBILE — WASHINGTON, DC / MAIL-IN AVAILABLE</span>
+      <span>FIG. 01 EXPLODED VIEW — TYP. ALL MODELS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const toggle = document.querySelector('.menu-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle?.addEventListener('click', () => {
+    const open = navUl.style.display === 'flex';
+    navUl.style.display = open ? 'none' : 'flex';
+    navUl.style.cssText += 'flex-direction:column; position:absolute; top:76px; left:0; right:0; background:#EEF1EF; padding:20px 32px; gap:18px; border-bottom:1px solid #B9C4D4;';
+  });
+
+  // pricing tabs
+  const tabs = document.querySelectorAll('.price-tab');
+  const panels = document.querySelectorAll('.device-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
